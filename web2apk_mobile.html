@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Web2APK Mobile</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263650;--text:#f4f7fb;--muted:#a9b7ca;--blue:#3978f6;--cyan:#53c5dc;--green:#36c98a;--danger:#ff7272}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -150px,#1b3d70 0%,transparent 65%),var(--bg);color:var(--text)}
+body{padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);max-width:720px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 24px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.5px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#4789ff,#35c5d6);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 25px #2367d855}
+.pill{font-size:11px;color:#83e8c0;border:1px solid #286c58;background:#123629;padding:6px 10px;border-radius:30px}
+.hero{padding:10px 2px 22px}.eyebrow{color:#70c9e6;font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(29px,8vw,42px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0}.hero p{color:var(--muted);line-height:1.55;margin:0;max-width:540px}
+.card{background:linear-gradient(160deg,#16243a,#101a2b);border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 15px;box-shadow:0 15px 40px #0002}
+.card h2{font-size:16px;margin:0 0 14px;letter-spacing:-.2px}
+label{display:block;color:#c8d4e4;font-size:13px;font-weight:650;margin:13px 0 7px}
+input{width:100%;background:#0b1423;border:1px solid #30435f;border-radius:13px;padding:15px 13px;color:white;font-size:15px;outline:none;min-width:0}
+input:focus{border-color:#5590ff;box-shadow:0 0 0 3px #3978f626}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+button{border:0;border-radius:13px;padding:14px 16px;font-size:14px;font-weight:750;cursor:pointer;color:white;background:var(--blue);width:100%;margin-top:12px;min-height:48px}
+button:active{transform:scale(.99)}button.secondary{background:#22334d;border:1px solid #344a69}button:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 2px 0}
+.preview{display:flex;align-items:center;gap:14px;padding:14px;background:#0b1423;border:1px solid #2b3d57;border-radius:16px;margin-top:13px}
+.appicon{width:58px;height:58px;border-radius:16px;background:#1d2e49;object-fit:cover;display:grid;place-items:center;font-size:25px;flex:none}
+.appmeta{min-width:0;flex:1}.appmeta strong{display:block;overflow-wrap:anywhere}.appmeta small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.status{display:none;margin-top:13px;padding:12px 13px;border-radius:12px;background:#132d2a;color:#a9f2d3;font-size:13px;line-height:1.45}.status.show{display:block}.status.warn{background:#352a17;color:#ffdda0}.status.error{background:#351d25;color:#ffb3bb}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{background:#0c1626;border:1px solid #263852;border-radius:12px;padding:11px;font-size:12px;color:#d4dfed;display:flex;gap:8px;align-items:center}.check span{color:#61d5a2}
+footer{text-align:center;color:#8291a7;font-size:11px;padding:14px 10px 28px;line-height:1.6}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+@media(max-width:390px){.row{flex-direction:column;gap:0}.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">↗</div><span>Web2APK</span></div>
+ <span class="pill">MOBILE</span>
+</header>
+<section class="hero">
+ <div class="eyebrow">Seu site. Seu aplicativo.</div>
+ <h1>Transforme um site em app Android.</h1>
+ <p>Cole o endereço, confira o nome e o ícone e prepare seu aplicativo com uma experiência feita para celular.</p>
+</section>
+
+<section class="card">
+ <h2>01 · Endereço do site</h2>
+ <label for="siteUrl">Link do site</label>
+ <input id="siteUrl" type="url" inputmode="url" placeholder="https://www.exemplo.com.br" autocomplete="url">
+ <button id="inspectBtn">✦ Buscar nome e ícone</button>
+ <div class="hint">A identificação automática usa os metadados que o navegador conseguir acessar. Alguns sites bloqueiam essa leitura; nesses casos, você pode editar os dados manualmente.</div>
+ <div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2>02 · Personalize o aplicativo</h2>
+ <div class="preview">
+  <img id="iconPreview" class="appicon" alt="Ícone do aplicativo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d2e49'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E🌐%3C/text%3E%3C/svg%3E">
+  <div class="appmeta"><strong id="previewName">Nome do aplicativo</strong><small id="previewUrl">O endereço aparecerá aqui</small></div>
+ </div>
+ <label for="appName">Nome do aplicativo</label>
+ <input id="appName" maxlength="40" placeholder="Ex.: Meu Aplicativo">
+ <label for="packageName">Identificador Android (package name)</label>
+ <input id="packageName" value="com.web2apk.meuapp" maxlength="120" autocapitalize="none" spellcheck="false">
+ <label for="iconUrl">URL do ícone (opcional)</label>
+ <input id="iconUrl" type="url" inputmode="url" placeholder="https://site.com/favicon.ico">
+ <div class="hint">O ícone precisa estar disponível publicamente para que o compilador consiga incorporá-lo ao APK.</div>
+ <hr>
+ <h2>03 · Serviço de compilação Android</h2>
+ <label for="buildEndpoint">Endereço do serviço de compilação (API)</label>
+ <input id="buildEndpoint" type="url" inputmode="url" placeholder="https://seu-servidor.com/api/build">
+ <div class="row">
+  <button id="saveEndpointBtn" class="secondary">Conectar serviço</button>
+  <button id="clearEndpointBtn" class="secondary">Desconectar</button>
+ </div>
+ <div id="connectionStatus" class="hint" aria-live="polite">Nenhum compilador conectado. É necessário hospedar um backend Android com SDK, Gradle e assinatura de APK.</div>
+ <div class="hint">O servidor deve aceitar POST JSON com appName, packageName, startUrl e iconUrl e responder JSON com downloadUrl para o APK assinado. Use somente um endpoint HTTPS de confiança.</div>
+ <hr>
+ <h2>04 · Experiência no celular</h2>
+ <div class="checks">
+  <div class="check"><span>✓</span> Tela cheia / imersiva</div>
+  <div class="check"><span>✓</span> Layout mobile</div>
+  <div class="check"><span>✓</span> Sem barra do navegador</div>
+  <div class="check"><span>✓</span> Sem zoom forçado</div>
+ </div>
+ <p class="hint">A tela cheia e a ocultação das barras dependem do suporte do site e da implementação Android. Este HTML não consegue alterar o comportamento interno de todos os sites.</p>
+ <button id="buildBtn">Gerar APK Android</button>
+ <button id="configBtn" class="secondary">Baixar configuração do aplicativo (JSON)</button>
+ <div class="hint">Para gerar um APK real, conecte este HTML a um serviço de compilação Android seguro. O botão de geração abaixo verifica essa conexão e não finge criar um arquivo.</div>
+</section>
+
+<footer>Web2APK Mobile · Ferramenta de preparação de aplicativos<br>Use somente sites que você tem autorização para empacotar. APKs devem ser compilados e assinados antes da instalação.</footer>
+<script>
+const $ = id => document.getElementById(id);
+let detectedIcon = "";
+function showStatus(message, type="") {
+ const box=$("status"); box.textContent=message; box.className="status show"+(type?" "+type:"");
+}
+function normalizedUrl(raw){
+ let u; try { u=new URL(raw.trim()); } catch { throw new Error("Digite um endereço válido, incluindo https://"); }
+ if(!["http:","https:"].includes(u.protocol)) throw new Error("Use um endereço iniciado por http:// ou https://");
+ return u;
+}
+function updatePreview(){
+ const name=$("appName").value.trim()||"Nome do aplicativo";
+ $("previewName").textContent=name;
+ $("previewUrl").textContent=$("siteUrl").value.trim()||"O endereço aparecerá aqui";
+ const icon=$("iconUrl").value.trim();
+ if(icon) $("iconPreview").src=icon;
+}
+function guessName(host){
+ return host.replace(/^www\./i,"").split(".")[0].replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+}
+async function inspect(){
+ try{
+  const u=normalizedUrl($("siteUrl").value); $("siteUrl").value=u.href;
+  const name=guessName(u.hostname);
+  $("appName").value=name;
+  const favicon="https://www.google.com/s2/favicons?domain="+encodeURIComponent(u.hostname)+"&sz=128";
+  detectedIcon=favicon; $("iconUrl").value=favicon;
+  updatePreview();
+  showStatus("Endereço reconhecido. Nome sugerido e ícone do domínio carregados. Se o site tiver um ícone próprio, você pode substituir a URL manualmente.","");
+ }catch(e){showStatus(e.message,"error")}
+}
+function packageValid(v){return /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*){2,}$/.test(v)}
+function config(){
+ const u=normalizedUrl($("siteUrl").value);
+ const name=$("appName").value.trim();
+ const pkg=$("packageName").value.trim();
+ if(!name) throw new Error("Informe o nome do aplicativo.");
+ if(!packageValid(pkg)) throw new Error("Identificador inválido. Use pelo menos três partes, como com.exemplo.meuapp.");
+ return {
+  appName:name, packageName:pkg, startUrl:u.href,
+  iconUrl:$("iconUrl").value.trim()||null,
+  platform:"android", display:"fullscreen", orientation:"unspecified",
+  userScalable:false, browserAddressBar:false,
+  note:"Configuração para um projeto Android. Este JSON não é um APK."
+ };
+}
+$("inspectBtn").addEventListener("click",inspect);
+$("siteUrl").addEventListener("keydown",e=>{if(e.key==="Enter")inspect()});
+["siteUrl","appName"].forEach(id=>$(id).addEventListener("input",updatePreview));
+$("iconUrl").addEventListener("input",updatePreview);
+const savedEndpoint=localStorage.getItem("web2apk_build_endpoint")||"";
+$("buildEndpoint").value=savedEndpoint;
+function refreshConnection(){
+ const value=$("buildEndpoint").value.trim();
+ $("connectionStatus").textContent=value
+  ? "Endereço configurado: "+value+" · A disponibilidade real será confirmada durante a compilação."
+  : "Nenhum compilador conectado. É necessário hospedar um backend Android com SDK, Gradle e assinatura de APK.";
+}
+$("saveEndpointBtn").addEventListener("click",()=>{
+ const value=$("buildEndpoint").value.trim();
+ if(!value){showStatus("Informe o endereço HTTPS da API de compilação.","error");return}
+ try{
+  const u=new URL(value);
+  if(u.protocol!=="https:" && u.hostname!=="localhost"){throw new Error("Use HTTPS para proteger a conexão com o compilador.")}
+  localStorage.setItem("web2apk_build_endpoint",u.href);
+  refreshConnection();
+  showStatus("Endereço do compilador salvo neste navegador. Isso conecta a interface ao endpoint informado, mas não cria nem hospeda o servidor.");
+ }catch(e){showStatus(e.message,"error")}
+});
+$("clearEndpointBtn").addEventListener("click",()=>{
+ localStorage.removeItem("web2apk_build_endpoint");
+ $("buildEndpoint").value="";
+ refreshConnection();
+ showStatus("Endereço do compilador removido deste navegador.");
+});
+$("configBtn").addEventListener("click",()=>{
+ try{
+  const data=config(), blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=(data.packageName.split(".").pop()||"app")+"-web2apk.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  showStatus("Configuração JSON baixada. Ela pode ser usada como entrada em um serviço de compilação Android.");
+ }catch(e){showStatus(e.message,"error")}
+});
+$("buildBtn").addEventListener("click",async()=>{
+ let data;
+ try{data=config()}catch(e){showStatus(e.message,"error");return}
+ const endpoint=localStorage.getItem("web2apk_build_endpoint");
+ if(!endpoint){
+  showStatus("Ainda não há um serviço de compilação Android conectado. Este arquivo HTML não consegue produzir ou assinar um APK sozinho. Configure um backend Android (por exemplo, Capacitor + Gradle) e conecte o endpoint de compilação para habilitar a geração real.","warn");
+  return;
+ }
+ const btn=$("buildBtn"); btn.disabled=true; btn.textContent="Preparando compilação…";
+ try{
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  if(!response.ok) throw new Error("O serviço de compilação respondeu com erro HTTP "+response.status);
+  const result=await response.json();
+  if(!result.downloadUrl) throw new Error("O serviço não retornou um link de download do APK.");
+  const a=document.createElement("a"); a.href=result.downloadUrl; a.textContent="Baixar APK";
+  a.style.cssText="display:block;text-align:center;background:#16865c;color:white;padding:15px;border-radius:12px;margin-top:12px;font-weight:800;text-decoration:none";
+  $("status").appendChild(document.createElement("br")); $("status").appendChild(a);
+  showStatus("Compilação concluída. Use o link abaixo para baixar o APK assinado.");
+ }catch(e){showStatus("Não foi possível gerar o APK: "+e.message,"error")}
+ finally{btn.disabled=false;btn.textContent="Gerar APK Android"}
+});
+refreshConnection();
+updatePreview();
+</script>
+</body>
+</html>
